@@ -1,0 +1,35 @@
+@startuml "Caso de Uso de Negocio: Controlar Inventario"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Operador de Almacén" as Operador
+
+rectangle "Controlar Inventario" {
+    usecase "Validar Stock" as UC1
+    usecase "Registrar Movimiento de Inventario" as UC2
+    usecase "Actualizar Nivel de Stock" as UC3
+    usecase "Generar Alerta de Stock Bajo" as UC4
+    usecase "Consultar Inventario" as UC5
+}
+
+Operador --> UC1
+Operador --> UC2
+Operador --> UC3
+Operador --> UC4
+Operador --> UC5
+
+@enduml

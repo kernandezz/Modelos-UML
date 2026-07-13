@@ -1,0 +1,87 @@
+@startuml "MonitoringAlertsBC"
+
+package MonitoringAlertsBC {
+
+    package MonitoringAggregate {
+
+        class Monitoring <<AggregateRoot>> {
+            - MonitoringId id
+            - Date generatedDate
+
+            + generateDashboard()
+            + generateReport()
+            + reviewAlerts()
+            + reviewAuditHistory()
+        }
+
+        class MonitoringId <<ValueObject>> {
+            - Long value
+        }
+
+        class Alert <<Entity>> {
+            - AlertId id
+            - AlertType type
+            - AlertLevel level
+            - String status
+
+            + createAlert()
+            + closeAlert()
+        }
+
+        class AlertId <<ValueObject>> {
+            - Long value
+        }
+
+        class AlertType <<ValueObject>> {
+            - String value
+        }
+
+        class AlertLevel <<ValueObject>> {
+            - String value
+        }
+
+        class AuditRecord <<Entity>> {
+            - AuditId id
+            - String action
+            - String module
+            - Date actionDate
+
+            + registerEvent()
+        }
+
+        class AuditId <<ValueObject>> {
+            - Long value
+        }
+
+        class Report <<Entity>> {
+            - ReportId id
+            - String reportType
+            - Date generatedAt
+
+            + exportPDF()
+            + exportExcel()
+        }
+
+        class ReportId <<ValueObject>> {
+            - Long value
+        }
+
+    }
+
+}
+
+Monitoring --> MonitoringId
+
+Monitoring "1" *-- "*" Alert
+Monitoring "1" *-- "*" AuditRecord
+Monitoring "1" *-- "*" Report
+
+Alert --> AlertId
+Alert --> AlertType
+Alert --> AlertLevel
+
+AuditRecord --> AuditId
+
+Report --> ReportId
+
+@enduml

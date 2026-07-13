@@ -1,0 +1,115 @@
+@startuml "Gestionar Ventas"
+
+autonumber
+
+actor "Cashier" as Cashier
+
+boundary Frontend
+
+control ControlGestionVentas
+
+control ControlGestionInventario
+
+control ControlDeteccionFraude
+
+entity "GitHub Repository" as GitHubRepo
+
+Cashier -> Frontend : registrarVenta(datosVenta)
+activate Frontend
+
+Frontend -> ControlGestionVentas : procesarVenta(datosVenta)
+activate ControlGestionVentas
+
+ControlGestionVentas -> ControlGestionInventario : validarStock(productos)
+activate ControlGestionInventario
+
+ControlGestionInventario -> GitHubRepo : comprobarStock()
+activate GitHubRepo
+GitHubRepo --> ControlGestionInventario : stockDisponible
+deactivate GitHubRepo
+
+ControlGestionInventario --> ControlGestionVentas : stockValidado
+deactivate ControlGestionInventario
+
+ControlGestionVentas -> ControlDeteccionFraude : evaluarTransaccion(datosVenta)
+activate ControlDeteccionFraude
+
+ControlDeteccionFraude -> GitHubRepo : analizarPatrones()
+activate GitHubRepo
+GitHubRepo --> ControlDeteccionFraude : puntajeRiesgo
+deactivate GitHubRepo
+
+ControlDeteccionFraude --> ControlGestionVentas : transaccionAprobada
+deactivate ControlDeteccionFraude
+
+ControlGestionVentas -> GitHubRepo : guardarVenta()
+activate GitHubRepo
+GitHubRepo --> ControlGestionVentas : ventaCreada
+deactivate GitHubRepo
+
+ControlGestionVentas --> Frontend : operacionExitosa
+deactivate ControlGestionVentas
+
+Frontend --> Cashier : mostrarRecibo()
+
+deactivate Frontend
+
+@enduml
+
+autonumber
+
+
+
+actor Cashier
+
+boundary Frontend
+
+control SalesManagementBC
+
+control InventoryManagementBC
+
+control FraudDetectionBC
+
+entity Database
+
+Cashier -> Frontend : registerSale(saleData)
+activate Frontend
+
+Frontend -> SalesManagementBC : processSale(saleData)
+activate SalesManagementBC
+
+SalesManagementBC -> InventoryManagementBC : validateStock(products)
+activate InventoryManagementBC
+
+InventoryManagementBC -> Database : checkStock()
+activate Database
+Database --> InventoryManagementBC : stockAvailable
+deactivate Database
+
+InventoryManagementBC --> SalesManagementBC : stockValidated
+deactivate InventoryManagementBC
+
+SalesManagementBC -> FraudDetectionBC : evaluateTransaction(saleData)
+activate FraudDetectionBC
+
+FraudDetectionBC -> Database : analyzePatterns()
+activate Database
+Database --> FraudDetectionBC : riskScore
+deactivate Database
+
+FraudDetectionBC --> SalesManagementBC : transactionApproved
+deactivate FraudDetectionBC
+
+SalesManagementBC -> Database : saveSale()
+activate Database
+Database --> SalesManagementBC : saleCreated
+deactivate Database
+
+SalesManagementBC --> Frontend : operationSuccessful
+deactivate SalesManagementBC
+
+Frontend --> Cashier : displayReceipt()
+
+deactivate Frontend
+
+@enduml

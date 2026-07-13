@@ -1,0 +1,114 @@
+@startuml "Monitor Business"
+
+autonumber
+
+actor "Administrator" as Administrator
+
+boundary Frontend
+
+control ControlReportes
+
+control ControlAuditoria
+
+control ControlDeteccionFraude
+
+entity Database
+
+Administrator -> Frontend : verDashboard()
+activate Frontend
+
+Frontend -> ControlReportes : generarDashboard()
+activate ControlReportes
+
+ControlReportes -> ControlAuditoria : obtenerHistorialAuditoria()
+activate ControlAuditoria
+
+ControlAuditoria -> Database : recuperarRegistrosAuditoria()
+activate Database
+Database --> ControlAuditoria : datosAuditoria
+deactivate Database
+
+ControlAuditoria --> ControlReportes : historialAuditoria
+deactivate ControlAuditoria
+
+ControlReportes -> ControlDeteccionFraude : obtenerAlertasFraude()
+activate ControlDeteccionFraude
+
+ControlDeteccionFraude -> Database : recuperarAlertas()
+activate Database
+Database --> ControlDeteccionFraude : alertas
+deactivate Database
+
+ControlDeteccionFraude --> ControlReportes : alertasFraude
+deactivate ControlDeteccionFraude
+
+ControlReportes -> Database : generarReportes()
+activate Database
+Database --> ControlReportes : datosDashboard
+deactivate Database
+
+ControlReportes --> Frontend : dashboardListo
+deactivate ControlReportes
+
+Frontend --> Administrator : mostrarDashboard()
+
+deactivate Frontend
+
+@enduml
+
+autonumber
+
+
+actor Administrator
+
+boundary Frontend
+
+control ReportingAnalyticsBC
+
+control AuditBC
+
+control FraudDetectionBC
+
+entity Database
+
+Administrator -> Frontend : viewDashboard()
+activate Frontend
+
+Frontend -> ReportingAnalyticsBC : generateDashboard()
+activate ReportingAnalyticsBC
+
+ReportingAnalyticsBC -> AuditBC : getAuditHistory()
+activate AuditBC
+
+AuditBC -> Database : retrieveAuditLogs()
+activate Database
+Database --> AuditBC : auditData
+deactivate Database
+
+AuditBC --> ReportingAnalyticsBC : auditHistory
+deactivate AuditBC
+
+ReportingAnalyticsBC -> FraudDetectionBC : getFraudAlerts()
+activate FraudDetectionBC
+
+FraudDetectionBC -> Database : retrieveAlerts()
+activate Database
+Database --> FraudDetectionBC : alerts
+deactivate Database
+
+FraudDetectionBC --> ReportingAnalyticsBC : fraudAlerts
+deactivate FraudDetectionBC
+
+ReportingAnalyticsBC -> Database : generateReports()
+activate Database
+Database --> ReportingAnalyticsBC : dashboardData
+deactivate Database
+
+ReportingAnalyticsBC --> Frontend : dashboardReady
+deactivate ReportingAnalyticsBC
+
+Frontend --> Administrator : displayDashboard()
+
+deactivate Frontend
+
+@enduml

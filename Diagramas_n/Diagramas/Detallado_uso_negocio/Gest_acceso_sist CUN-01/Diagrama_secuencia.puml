@@ -1,0 +1,57 @@
+@startuml "Monitorear el Negocio"
+
+autonumber
+
+actor Administrator
+
+boundary Frontend
+
+control ControlReports
+
+control ControlAudit
+
+control ControlFraudDetection
+
+entity "GitHub Repository" as GitHubRepo
+
+Administrator -> Frontend : verDashboard()
+activate Frontend
+
+Frontend -> ControlReports : generarDashboard()
+activate ControlReports
+
+ControlReports -> ControlAudit : obtenerHistorialAuditoria()
+activate ControlAudit
+
+ControlAudit -> GitHubRepo : recuperarRegistrosAuditoria()
+activate GitHubRepo
+GitHubRepo --> ControlAudit : datosAuditoria
+deactivate GitHubRepo
+
+ControlAudit --> ControlReports : historialAuditoria
+deactivate ControlAudit
+
+ControlReports -> ControlFraudDetection : obtenerAlertasFraude()
+activate ControlFraudDetection
+
+ControlFraudDetection -> GitHubRepo : recuperarAlertas()
+activate GitHubRepo
+GitHubRepo --> ControlFraudDetection : alertas
+deactivate GitHubRepo
+
+ControlFraudDetection --> ControlReports : alertasFraude
+deactivate ControlFraudDetection
+
+ControlReports -> GitHubRepo : generarReportes()
+activate GitHubRepo
+GitHubRepo --> ControlReports : datosDashboard
+deactivate GitHubRepo
+
+ControlReports --> Frontend : dashboardListo
+deactivate ControlReports
+
+Frontend --> Administrator : mostrarDashboard()
+
+deactivate Frontend
+
+@enduml

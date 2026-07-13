@@ -1,0 +1,53 @@
+@startuml "IdentityAccessBC"
+
+package IdentityAccessBC {
+
+    package AccessAggregate {
+
+        class Access <<AggregateRoot>> {
+            - AccessId id
+            - UserId userId
+            - DateTime loginDate
+            - String loginResult
+
+            + authenticate()
+            + createSession()
+            + closeSession()
+        }
+
+        class AccessId <<ValueObject>>{
+            - Long value
+        }
+
+        class Session <<Entity>>{
+            - SessionId id
+            - String token
+            - DateTime startTime
+            - DateTime expirationTime
+
+            + validate()
+            + invalidate()
+        }
+
+        class SessionId <<ValueObject>>{
+            - Long value
+        }
+
+    }
+
+}
+
+package SharedBC{
+
+    class UserId <<ValueObject>>{
+        - Long value
+    }
+
+}
+
+Access --> AccessId
+Access --> UserId
+Access "1" *-- "1" Session
+Session --> SessionId
+
+@enduml

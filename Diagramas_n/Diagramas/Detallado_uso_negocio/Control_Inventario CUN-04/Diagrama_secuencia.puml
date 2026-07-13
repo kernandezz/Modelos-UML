@@ -1,0 +1,44 @@
+@startuml "Control de Inventario"
+
+autonumber
+
+actor WarehouseOperator
+
+boundary Frontend
+
+control "ControlGestionInventario" as ControlGestionInventario
+
+control "ControlGestionProductos" as ControlGestionProductos
+
+entity Database
+
+WarehouseOperator -> Frontend : registrarMovimiento()
+activate Frontend
+
+Frontend -> ControlGestionInventario : registrarMovimientoInventario()
+activate ControlGestionInventario
+
+ControlGestionInventario -> ControlGestionProductos : verificarProducto()
+activate ControlGestionProductos
+
+ControlGestionProductos -> Database : buscarProducto()
+activate Database
+Database --> ControlGestionProductos : producto
+deactivate Database
+
+ControlGestionProductos --> ControlGestionInventario : productoValidado
+deactivate ControlGestionProductos
+
+ControlGestionInventario -> Database : actualizarStock()
+activate Database
+Database --> ControlGestionInventario : stockActualizado
+deactivate Database
+
+ControlGestionInventario --> Frontend : inventarioActualizado
+deactivate ControlGestionInventario
+
+Frontend --> WarehouseOperator : mostrarConfirmacion()
+
+deactivate Frontend
+
+@enduml

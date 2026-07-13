@@ -1,0 +1,63 @@
+@startuml "SalesManagementBC"
+
+package SalesManagementBC {
+
+    package SaleAggregate {
+
+        class Sale <<AggregateRoot>> {
+            - SaleId id
+            - UserId userId
+            - Date saleDate
+            - Decimal totalAmount
+            - SaleStatus status
+
+            + registerSale()
+            + calculateTotal()
+            + cancelSale()
+            + generateReceipt()
+        }
+
+        class SaleId <<ValueObject>> {
+            - Long value
+        }
+
+        class UserId <<ValueObject>> {
+            - Long value
+        }
+
+        class SaleStatus <<ValueObject>> {
+            - String value
+        }
+
+        class SaleDetail <<Entity>> {
+            - SaleDetailId id
+            - ProductId productId
+            - Integer quantity
+            - Decimal unitPrice
+            - Decimal subtotal
+
+            + calculateSubtotal()
+        }
+
+        class SaleDetailId <<ValueObject>> {
+            - Long value
+        }
+
+        class ProductId <<ValueObject>> {
+            - Long value
+        }
+
+    }
+
+}
+
+Sale --> SaleId
+Sale --> UserId
+Sale --> SaleStatus
+
+Sale "1" *-- "1..*" SaleDetail
+
+SaleDetail --> SaleDetailId
+SaleDetail --> ProductId
+
+@enduml

@@ -1,0 +1,72 @@
+@startuml "Caso de Uso de Negocio: Monitorear el Negocio"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Administrator" as Administrator
+
+rectangle "Monitorear el Negocio"{
+    usecase "Monitorear el Negocio" as UC1
+    usecase "Ver Dashboard" as UC2
+    usecase "Revisar Reportes" as UC3
+    usecase "Revisar Alertas de Fraude" as UC4
+    usecase "Revisar Registros de Auditoría" as UC5
+    UC1 .> UC2 : <<include>>
+    UC1 .> UC3 : <<include>>
+    UC1 .> UC4 : <<include>>
+    UC1 .> UC5 : <<include>>
+}
+
+Administrator --> UC1
+
+@enduml
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+BackgroundColor #FFF9C4
+BorderColor #7A1631
+}
+
+skinparam actor {
+BackgroundColor #FFF9C4
+BorderColor #7A1631
+}
+
+
+actor Administrator
+
+rectangle "SafeStock Analytics"{
+
+usecase "Monitor Business" as UC1
+
+usecase "View Dashboard" as UC2
+usecase "Review Reports" as UC3
+usecase "Review Fraud Alerts" as UC4
+usecase "Review Audit Logs" as UC5
+
+UC1 .> UC2 : <<include>>
+UC1 .> UC3 : <<include>>
+UC1 .> UC4 : <<include>>
+UC1 .> UC5 : <<include>>
+
+}
+
+Administrator --> UC1
+
+@enduml

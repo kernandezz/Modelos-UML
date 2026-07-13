@@ -1,0 +1,46 @@
+@startuml "Gestionar Usuarios y Permisos"
+
+autonumber
+
+actor Administrator
+
+boundary Frontend
+
+control "ControlAccesoIdentidad" as ControlAccesoIdentidad
+
+entity "GitHub Repository" as GitHubRepo
+
+Administrator -> Frontend : crearUsuario()
+activate Frontend
+
+Frontend -> ControlAccesoIdentidad : registrarUsuario()
+activate ControlAccesoIdentidad
+
+ControlAccesoIdentidad -> GitHubRepo : validarUsuario()
+activate GitHubRepo
+GitHubRepo --> ControlAccesoIdentidad : resultadoValidacion
+deactivate GitHubRepo
+
+ControlAccesoIdentidad -> GitHubRepo : guardarUsuario()
+activate GitHubRepo
+GitHubRepo --> ControlAccesoIdentidad : usuarioCreado
+deactivate GitHubRepo
+
+ControlAccesoIdentidad -> GitHubRepo : asignarRol()
+activate GitHubRepo
+GitHubRepo --> ControlAccesoIdentidad : rolAsignado
+deactivate GitHubRepo
+
+ControlAccesoIdentidad -> GitHubRepo : asignarPermisos()
+activate GitHubRepo
+GitHubRepo --> ControlAccesoIdentidad : permisosAsignados
+deactivate GitHubRepo
+
+ControlAccesoIdentidad --> Frontend : operacionExitosa
+deactivate ControlAccesoIdentidad
+
+Frontend --> Administrator : mostrarConfirmacion()
+
+deactivate Frontend
+
+@enduml

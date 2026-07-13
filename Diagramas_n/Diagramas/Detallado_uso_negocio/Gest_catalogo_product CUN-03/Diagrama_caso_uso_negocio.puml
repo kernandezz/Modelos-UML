@@ -1,0 +1,36 @@
+@startuml "Caso de Uso de Negocio - Gestionar Catalogo de Productos"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Administrator" as Admin
+
+rectangle "SafeStock Analytics" {
+    usecase "Gestionar Catálogo de Productos" as UC1
+    usecase "Registrar Producto" as UC2
+    usecase "Actualizar Producto" as UC3
+    usecase "Eliminar Producto" as UC4
+    usecase "Buscar Producto" as UC5
+
+    UC1 .> UC2 : <<include>>
+    UC1 .> UC3 : <<include>>
+    UC1 .> UC4 : <<include>>
+    UC1 .> UC5 : <<include>>
+}
+
+Admin --> UC1
+
+@enduml

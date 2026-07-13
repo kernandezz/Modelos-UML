@@ -1,0 +1,71 @@
+@startuml "Caso de Uso de Negocio: Monitorear el Negocio"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Administrator" as Administrator
+
+rectangle "Caso de Uso de Negocio: Monitorear el Negocio"{
+    usecase "Generar Dashboard" as UC1
+    usecase "Generar Reporte de Ventas" as UC2
+    usecase "Ver Alertas de Fraude" as UC3
+    usecase "Ver Historial de Auditoría" as UC4
+    usecase "Exportar Reportes" as UC5
+}
+
+Administrator --> UC1
+Administrator --> UC2
+Administrator --> UC3
+Administrator --> UC4
+Administrator --> UC5
+
+@enduml
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+BackgroundColor #FFF9C4
+BorderColor #7A1631
+}
+
+skinparam actor {
+BackgroundColor #FFF9C4
+BorderColor #7A1631
+}
+
+
+
+actor Administrator
+
+rectangle "Reporting Analytics BC"{
+
+usecase "Generate Dashboard" as UC1
+usecase "Generate Sales Report" as UC2
+usecase "View Fraud Alerts" as UC3
+usecase "View Audit History" as UC4
+usecase "Export Reports" as UC5
+
+}
+
+Administrator --> UC1
+Administrator --> UC2
+Administrator --> UC3
+Administrator --> UC4
+Administrator --> UC5
+
+@enduml

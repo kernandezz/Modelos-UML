@@ -1,0 +1,28 @@
+@startuml "Containers"
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title SafeStock Analytics - Container Diagram
+
+Person(admin, "MYPE Owner / Administrator", "Business owner who monitors fraud alerts, reviews dashboards and reports, and manages users, products, and inventory settings")
+Person(employee, "MYPE Employee / Cashier", "Employee who registers sales, consults products, and records inventory movements")
+
+System_Ext(sendgrid, "Email Provider", "External service used to send password recovery emails, verification codes, and operational alerts")
+System_Ext(twilio, "SMS Gateway", "External service used to send sales notifications and critical alerts")
+
+System_Boundary(system, "SafeStock Analytics") {
+    Container(spa, "Single Page Application", "Angular", "Provides authentication, user management, product catalog, inventory, sales, alerts, dashboards, and reporting functionality through the user's web browser")
+    Container(api, "API Application", "Spring Boot - Java", "Provides authentication, user and permission management, product catalog, inventory, sales, fraud detection, auditing, alerts, and reporting functionality through a RESTful API")
+    ContainerDb(db, "Database", "PostgreSQL", "Stores users, roles, permissions, products, categories, inventory movements, sales, alerts, audit records, and reporting data")
+}
+
+Rel(admin, spa, "Uses SafeStock Analytics through a web browser using [HTTPS]")
+Rel(employee, spa, "Uses SafeStock Analytics through a web browser using [HTTPS]")
+
+Rel(spa, api, "Makes API calls using [HTTPS/JSON]")
+
+Rel(api, db, "Reads from and writes to using [Spring Data JPA]")
+
+Rel(api, sendgrid, "Sends password recovery emails, verification codes, and operational alerts using [HTTPS API]")
+Rel(api, twilio, "Sends sales notifications and critical alerts using [HTTPS API]")
+
+@enduml

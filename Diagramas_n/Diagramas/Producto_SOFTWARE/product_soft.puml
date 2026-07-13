@@ -1,0 +1,50 @@
+@startuml "Deployment Diagram - SafeStock Analytics"
+
+skinparam shadowing false
+skinparam linetype ortho
+
+' Repositorios y CI/CD
+node "GitHub" as GitHub {
+    artifact "safestock-analytics-web"
+    artifact "safestock-analytics-api"
+    note right of GitHub :: GitHub Actions (Build + Deploy)\n    on main branch
+}
+
+' Dispositivo cliente
+node "Client Device" as Client {
+    artifact "Web Browser" {
+        note right of Client :: usuarios: administrador, cajero, empleados
+    }
+}
+
+cloud "Internet"
+
+' Azure Static Web Apps (SPA)
+node "Azure Static Web Apps" as StaticWeb {
+    component "React + Vite + Tailwind CSS"
+}
+
+' Azure App Service (API)
+node "Azure App Service Linux" as AppService {
+    component "identity-access"
+    component "product-catalog"
+    component "sales-management"
+    component "inventory-management"
+    component "monitoring-analytics"
+    component "subscriptions"
+}
+
+database "Azure Database for PostgreSQL" as DB
+
+cloud "SMTP (OTP 6 dígitos)" as SMTP
+
+cloud "Azure Monitor (Application Insights)" as Monitor
+
+' Conexiones
+Client --> Internet : HTTPS
+Internet --> StaticWeb : HTTPS\nStaticWeb --> AppService : HTTPS /api (Axios)
+AppService --> DB : PostgreSQL SSL 5432
+AppService --> SMTP : SMTP/TLS 587 (OTP)
+AppService --> Monitor : Logs
+
+@enduml

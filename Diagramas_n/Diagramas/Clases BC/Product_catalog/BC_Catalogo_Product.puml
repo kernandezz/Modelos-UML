@@ -1,0 +1,41 @@
+@startuml "ProductManagementBC"
+
+package ProductManagementBC {
+
+    package ProductAggregate {
+
+        class Product <<AggregateRoot>> {
+            - ProductId id
+            - String sku
+            - String name
+            - Decimal salePrice
+            - Integer minimumStock
+            - ProductStatus status
+
+            + registerProduct()
+            + updateProduct()
+            + discontinueProduct()
+            + updatePrice()
+        }
+
+        class ProductId <<ValueObject>> {
+            - Long value
+        }
+
+        class SKU <<ValueObject>> {
+            - String value
+        }
+
+        class ProductStatus <<ValueObject>> {
+            - String value
+        }
+
+    }
+
+}
+
+Product --> ProductId
+Product --> SKU
+Product --> ProductStatus
+
+@enduml

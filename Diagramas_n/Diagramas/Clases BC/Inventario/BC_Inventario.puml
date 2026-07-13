@@ -1,0 +1,55 @@
+@startuml "InventoryManagementBC"
+
+package InventoryManagementBC {
+
+    package InventoryAggregate {
+
+        class Inventory <<AggregateRoot>> {
+            - InventoryId id
+            - ProductId productId
+            - Integer currentStock
+
+            + registerEntry()
+            + registerExit()
+            + updateStock()
+            + verifyAvailability()
+        }
+
+        class InventoryId <<ValueObject>> {
+            - Long value
+        }
+
+        class ProductId <<ValueObject>> {
+            - Long value
+        }
+
+        class InventoryMovement <<Entity>> {
+            - MovementId id
+            - MovementType type
+            - Integer quantity
+            - Date movementDate
+
+            + registerMovement()
+        }
+
+        class MovementId <<ValueObject>> {
+            - Long value
+        }
+
+        class MovementType <<ValueObject>> {
+            - String value
+        }
+
+    }
+
+}
+
+Inventory --> InventoryId
+Inventory --> ProductId
+
+Inventory "1" *-- "0..*" InventoryMovement
+
+InventoryMovement --> MovementId
+InventoryMovement --> MovementType
+
+@enduml

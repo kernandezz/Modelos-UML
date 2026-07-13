@@ -1,0 +1,20 @@
+@startuml "Context"
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title SafeStock Analytics - Context Diagram
+
+Person(admin, "MYPE Owner / Administrator", "Business owner who monitors fraud alerts, views the analytical dashboard and manages inventory settings.")
+Person(employee, "MYPE Employee / Cashier", "Employee who interacts with the system daily to register sales and product movements.")
+
+System(safestock, "SafeStock Analytics", "Anti-fraud SaaS platform that allows MYPES to manage inventory and sales while generating automatic alerts for suspicious operations.")
+
+System_Ext(sendgrid, "Email Provider (e.g., SendGrid)")
+System_Ext(sms_gateway, "SMS Gateway (e.g., Twilio)")
+
+Rel(admin, safestock, "Audits operations, manages users and reviews alerts using")
+Rel(employee, safestock, "Registers commercial transactions and updates stock using")
+
+Rel(safestock, sendgrid, "Sends email delivery requests using", "API")
+Rel(safestock, sms_gateway, "Sends SMS delivery requests using", "API")
+
+@enduml

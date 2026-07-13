@@ -1,0 +1,68 @@
+@startuml "Components-Layers"
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title SafeStock Analytics - API Application Component Diagram
+
+Container(spa, "Single Page Application", "Angular", "Provides access to user management, products, inventory, sales, alerts, dashboards, and reports through the web browser")
+
+ContainerDb(db, "Database", "PostgreSQL", "Stores users, roles, permissions, products, inventory movements, sales, alerts, audit records, and report data")
+
+System_Ext(sendgrid, "Email Provider", "External service used to send password recovery emails, verification codes, and operational alerts")
+
+System_Ext(twilio, "SMS Gateway", "External service used to send sales notifications and critical alerts")
+
+Container_Boundary(api, "API Application - Spring Boot") {
+
+    Component(interfaces, "REST API Controllers", "Spring REST Controllers", "Receives HTTP requests from the web application and delegates them to the corresponding business components")
+
+    Component(access, "Access and Security", "Spring Security / JWT", "Manages authentication, sessions, password recovery, two-factor authentication, and access validation")
+
+    Component(users, "User and Permission Management", "Spring Service", "Manages employees, users, roles, permissions, account status, and user blocking")
+
+    Component(catalog, "Product Catalog Management", "Spring Service", "Manages products, categories, product searches, updates, logical deletion, and bulk product imports")
+
+    Component(inventory, "Inventory Management", "Spring Service", "Manages stock levels, inventory entries, inventory exits, minimum stock, movements, and massive adjustments")
+
+    Component(sales, "Sales Management", "Spring Service", "Registers sales, validates product availability, calculates totals, generates receipts, and manages sale cancellations")
+
+    Component(monitoring, "Monitoring, Alerts and Reporting", "Spring Service", "Evaluates suspicious operations, generates fraud and stock alerts, records audit events, and produces dashboards and reports")
+
+    Component(infrastructure, "Persistence Infrastructure", "Spring Data JPA", "Implements repositories and provides database persistence for all business components")
+
+    Component(notifications, "Notification Service", "External API Adapter", "Coordinates the delivery of emails and SMS notifications")
+}
+
+Rel(spa, interfaces, "Makes API calls using [HTTPS/JSON]")
+
+Rel(interfaces, access, "Delegates authentication and security requests")
+Rel(interfaces, users, "Delegates user and permission requests")
+Rel(interfaces, catalog, "Delegates product catalog requests")
+Rel(interfaces, inventory, "Delegates inventory requests")
+Rel(interfaces, sales, "Delegates sales requests")
+Rel(interfaces, monitoring, "Delegates alert, audit, dashboard, and report requests")
+
+Rel(access, users, "Obtains user, role, permission, and account status information")
+
+Rel(sales, catalog, "Obtains product information")
+Rel(sales, inventory, "Validates availability and updates stock")
+Rel(sales, monitoring, "Sends sales and cancellation events for risk evaluation")
+
+Rel(inventory, catalog, "Validates registered products")
+Rel(inventory, monitoring, "Sends stock movement and low-stock events")
+
+Rel(access, infrastructure, "Reads and writes access information")
+Rel(users, infrastructure, "Reads and writes user and permission information")
+Rel(catalog, infrastructure, "Reads and writes product information")
+Rel(inventory, infrastructure, "Reads and writes inventory information")
+Rel(sales, infrastructure, "Reads and writes sales information")
+Rel(monitoring, infrastructure, "Reads and writes alerts, audits, and reports")
+
+Rel(monitoring, notifications, "Requests the delivery of operational and critical alerts")
+Rel(access, notifications, "Requests password recovery and verification messages")
+
+Rel(infrastructure, db, "Reads from and writes to [Spring Data JPA]")
+
+Rel(notifications, sendgrid, "Sends email messages using [HTTPS API]")
+Rel(notifications, twilio, "Sends SMS messages using [HTTPS API]")
+
+@enduml

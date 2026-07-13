@@ -1,0 +1,36 @@
+@startuml "Gestionar Catálogo de Productos"
+
+autonumber
+
+actor Administrator
+
+boundary Frontend
+
+control "ControlGestionProductos" as ControlGestionProductos
+
+entity Database
+
+Administrator -> Frontend : crearProducto()
+activate Frontend
+
+Frontend -> ControlGestionProductos : registrarProducto()
+activate ControlGestionProductos
+
+ControlGestionProductos -> Database : validarProducto()
+activate Database
+Database --> ControlGestionProductos : resultadoValidacion
+deactivate Database
+
+ControlGestionProductos -> Database : guardarProducto()
+activate Database
+Database --> ControlGestionProductos : productoCreado
+deactivate Database
+
+ControlGestionProductos --> Frontend : operacionExitosa
+deactivate ControlGestionProductos
+
+Frontend --> Administrator : mostrarConfirmacion()
+
+deactivate Frontend
+
+@enduml

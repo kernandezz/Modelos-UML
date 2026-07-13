@@ -1,0 +1,168 @@
+@startuml "Conceptual Class Diagram"
+
+skinparam classAttributeIconSize 0
+title SafeStock Analytics - Conceptual Class Diagram
+
+class User {
+    id
+    name
+    email
+    passwordHash
+    status
+    twoFactorEnabled
+    login()
+    logout()
+    changePassword()
+    block()
+}
+
+class Role {
+    id
+    name
+    description
+    assignPermission()
+    removePermission()
+}
+
+class Permission {
+    id
+    name
+    module
+    description
+}
+
+class Category {
+    id
+    name
+    description
+}
+
+class Product {
+    id
+    sku
+    name
+    description
+    salePrice
+    status
+    updateInformation()
+    deactivate()
+}
+
+class Inventory {
+    id
+    currentStock
+    minimumStock
+    updateStock()
+    verifyAvailability()
+    checkMinimumStock()
+}
+
+class StockMovement {
+    id
+    movementType
+    quantity
+    timestamp
+    justification
+    registerMovement()
+}
+
+class Sale {
+    id
+    ticketNumber
+    timestamp
+    totalAmount
+    status
+    cancellationReason
+    calculateTotal()
+    confirmSale()
+    cancelSale()
+}
+
+class SaleItem {
+    id
+    quantity
+    unitPrice
+    subtotal
+    calculateSubtotal()
+}
+
+class Receipt {
+    id
+    receiptNumber
+    issueDate
+    format
+    generatePDF()
+}
+
+class FraudRule {
+    id
+    name
+    description
+    condition
+    threshold
+    active
+    evaluateOperation()
+}
+
+class Alert {
+    id
+    alertType
+    description
+    severity
+    timestamp
+    status
+    generateAlert()
+    reviewAlert()
+    closeAlert()
+}
+
+class AuditRecord {
+    id
+    action
+    module
+    timestamp
+    details
+    registerEvent()
+}
+
+class Report {
+    id
+    reportType
+    startDate
+    endDate
+    generatedAt
+    generateReport()
+    exportPDF()
+}
+
+Role "1" <-- "*" User : assigned to
+Role "*" -- "*" Permission : grants
+
+Category "1" <-- "*" Product : classifies
+
+Product "1" *-- "1" Inventory : has
+Inventory "1" *-- "*" StockMovement : records
+User "1" --> "*" StockMovement : registers
+
+User "1" --> "*" Sale : processes
+Sale "1" *-- "1..*" SaleItem : contains
+Product "1" --> "*" SaleItem : included in
+Sale "1" *-- "0..1" Receipt : generates
+
+FraudRule "*" --> "*" Sale : evaluates
+FraudRule "*" --> "*" StockMovement : evaluates
+FraudRule "1" --> "*" Alert : generates
+
+Sale "1" --> "0..*" Alert : may trigger
+StockMovement "1" --> "0..*" Alert : may trigger
+Inventory "1" --> "0..*" Alert : generates stock alerts
+
+User "1" --> "*" Alert : reviews
+User "1" --> "*" AuditRecord : generates
+
+Report ..> Sale : analyzes
+Report ..> StockMovement : analyzes
+Report ..> Alert : analyzes
+User "1" --> "*" Report : generates
+
+@enduml

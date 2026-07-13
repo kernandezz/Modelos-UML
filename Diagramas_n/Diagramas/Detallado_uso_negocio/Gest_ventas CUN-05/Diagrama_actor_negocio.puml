@@ -1,0 +1,25 @@
+@startuml "Diagrama Actor Negocio - Gestionar Ventas"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Cashier" as Cashier
+
+usecase "Gestionar Ventas" as UC1
+
+Cashier --> UC1
+
+@enduml

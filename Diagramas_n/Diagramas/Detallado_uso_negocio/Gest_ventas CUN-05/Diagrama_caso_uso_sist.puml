@@ -1,0 +1,37 @@
+@startuml "Caso de Uso de Negocio: Gestionar Ventas"
+
+left to right direction
+
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #7A1631
+    FontColor Black
+}
+
+actor "Cashier" as Cashier
+
+rectangle "Caso de Uso de Negocio: Gestionar Ventas"{
+    usecase "Validar Stock" as UC1
+    usecase "Calcular Monto Total" as UC2
+    usecase "Registrar Venta" as UC3
+    usecase "Actualizar Inventario" as UC4
+    usecase "Evaluar Riesgo de Fraude" as UC5
+    usecase "Generar Recibo" as UC6
+    UC3 .> UC4 : <<include>>
+    UC3 .> UC5 : <<include>>
+}
+
+Cashier --> UC1
+Cashier --> UC2
+Cashier --> UC3
+Cashier --> UC6
+
+@enduml

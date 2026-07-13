@@ -1,0 +1,59 @@
+@startuml "UserManagementBC"
+
+package UserManagementBC {
+
+    package UserAggregate {
+
+        class User <<AggregateRoot>>{
+            - UserId id
+            - RoleId roleId
+            - String email
+            - String passwordHash
+            - Boolean twoFactor
+
+            + createUser()
+            + updateUser()
+            + assignRole()
+            + assignPermission()
+        }
+
+        class UserId <<ValueObject>>{
+            - Long value
+        }
+
+        class Role <<Entity>>{
+            - RoleId id
+            - String name
+
+            + addPermission()
+            + removePermission()
+        }
+
+        class Permission <<Entity>>{
+            - PermissionId id
+            - String name
+            - String module
+        }
+
+        class RoleId <<ValueObject>>{
+            - Long value
+        }
+
+        class PermissionId <<ValueObject>>{
+            - Long value
+        }
+
+    }
+
+}
+
+User --> UserId
+User --> RoleId
+
+Role --> RoleId
+
+Permission --> PermissionId
+
+Role "1" *-- "*" Permission
+
+@enduml
